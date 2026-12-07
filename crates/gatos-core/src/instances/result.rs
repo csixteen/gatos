@@ -2,6 +2,7 @@ use std::marker::PhantomData;
 
 use crate::{
     applicative::Applicative,
+    applicative_error::ApplicativeError,
     apply::Apply,
     bifoldable::Bifoldable,
     flat_map::FlatMap,
@@ -145,6 +146,22 @@ impl Bifoldable for ResultK2 {
         match fab {
             Ok(a) => f(a, c),
             Err(b) => g(b, c),
+        }
+    }
+}
+
+impl<'a, E> ApplicativeError<'a, E> for ResultK<E> {
+    fn raise_error<A>(e: E) -> Self::Of<A> {
+        Err(e)
+    }
+
+    fn handle_error_with<A, F>(fa: Self::Of<A>, f: F) -> Self::Of<A>
+    where
+        F: Fn(E) -> Self::Of<A>,
+    {
+        match fa {
+            Ok(v) => Ok(v),
+            Err(e) => f(e),
         }
     }
 }
