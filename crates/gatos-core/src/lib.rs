@@ -1,5 +1,6 @@
 pub mod alternative;
 pub mod applicative;
+pub mod applicative_error;
 pub mod apply;
 pub mod bifoldable;
 pub mod bifunctor;
