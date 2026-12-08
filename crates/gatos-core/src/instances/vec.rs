@@ -153,7 +153,7 @@ impl<'a> Traverse<'a> for VecK {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::instances::option::OptionK;
+    use crate::instances::{future::LocalFutureK, option::OptionK};
 
     #[test]
     fn test_vec_fold_a() {
@@ -171,5 +171,14 @@ mod tests {
         let values = vec![vec![1, 2], vec![3, 4]];
         let result = VecK::unite::<_, VecK>(values);
         assert_eq!(result, vec![1, 2, 3, 4]);
+    }
+
+    #[tokio::test]
+    async fn test_vec_traverse_with_futures() {
+        let numbers = vec![1, 2, 3];
+        let result = VecK::traverse::<_, _, _, LocalFutureK<'_>>(numbers, |n| {
+            LocalFutureK::boxed(async move { n * 2 })
+        });
+        assert_eq!(result.await, vec![2, 4, 6]);
     }
 }

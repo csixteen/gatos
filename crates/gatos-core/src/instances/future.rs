@@ -15,6 +15,15 @@ pub type LocalBoxFuture<'a, A> = Pin<Box<dyn Future<Output = A> + 'a>>;
 // type classes, which is not ideal.
 pub struct LocalFutureK<'a>(PhantomData<&'a ()>);
 
+impl<'a> LocalFutureK<'a> {
+    pub fn boxed<A, Fut>(future: Fut) -> LocalBoxFuture<'a, A>
+    where
+        Fut: Future<Output = A> + 'a,
+    {
+        Box::pin(future)
+    }
+}
+
 impl<'a> HKT for LocalFutureK<'a> {
     type Of<A> = LocalBoxFuture<'a, A>;
 }
