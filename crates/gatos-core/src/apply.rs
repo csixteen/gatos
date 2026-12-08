@@ -12,13 +12,15 @@ pub trait Apply<'a>: HKT + Functor<'a> + InvariantSemigroupal<'a> {
     /// It can be thought of as function application inside a Functor.
     fn ap<A, B, F>(ff: Self::Of<F>, fa: Self::Of<A>) -> Self::Of<B>
     where
-        F: FnOnce(A) -> B;
+        A: 'a,
+        F: FnOnce(A) -> B + 'a;
 
     /// Compose two actions, discarding any value produced by the first.
     fn product_r<A, B>(fa: Self::Of<A>, fb: Self::Of<B>) -> Self::Of<B>
     where
         Self: Sized,
         A: 'a,
+        B: 'a,
     {
         let ff = Self::r#as(fa, |b| b);
         Self::ap(ff, fb)
@@ -28,6 +30,7 @@ pub trait Apply<'a>: HKT + Functor<'a> + InvariantSemigroupal<'a> {
     where
         Self: Sized,
         A: 'a,
+        B: 'a,
     {
         let ff = Self::map(fa, |a| move |b| (a, b));
         Self::ap(ff, fb)

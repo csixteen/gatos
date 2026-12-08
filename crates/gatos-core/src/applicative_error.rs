@@ -34,7 +34,7 @@ pub trait ApplicativeError<'a, E>: Applicative<'a> {
     fn handle_error<A, F>(fa: Self::Of<A>, f: F) -> Self::Of<A>
     where
         F: Fn(E) -> A,
-        A: FlatMap<'a>,
+        A: FlatMap<'a> + 'a,
     {
         Self::handle_error_with(fa, |e| Self::pure(f(e)))
     }

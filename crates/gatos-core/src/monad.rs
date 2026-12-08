@@ -10,6 +10,7 @@ pub trait Monad<'a>: HKT + Applicative<'a> + FlatMap<'a> {
     fn map<A, B, F>(fa: Self::Of<A>, f: F) -> Self::Of<B>
     where
         Self: Sized,
+        B: 'a,
         F: Fn(A) -> B,
     {
         Self::flat_map(fa, |a| Self::pure(f(a)))

@@ -16,6 +16,7 @@ pub trait Alternative<'a>: HKT + NonEmptyAlternative<'a> + MonoidK {
     fn unite<A, G>(fga: Self::Of<G::Of<A>>) -> Self::Of<A>
     where
         Self: FlatMap<'a> + Sized,
+        A: 'a,
         G: Foldable,
     {
         Self::flat_map(fga, |a| G::fold_map_k::<_, A, _, Self>(a, Self::pure))
@@ -28,6 +29,8 @@ pub trait Alternative<'a>: HKT + NonEmptyAlternative<'a> + MonoidK {
         Self::Of<G::Of<A, B>>: Clone,
         <Self as HKT>::Of<A>: Monoid,
         <Self as HKT>::Of<B>: Monoid,
+        A: 'a,
+        B: 'a,
         G: Bifoldable,
     {
         let a = Self::flat_map(fgab.clone(), |gab| {
@@ -43,6 +46,8 @@ pub trait Alternative<'a>: HKT + NonEmptyAlternative<'a> + MonoidK {
     fn separate_foldable<A, B, G>(fgab: Self::Of<G::Of<A, B>>) -> (Self::Of<A>, Self::Of<B>)
     where
         Self: Foldable,
+        A: 'a,
+        B: 'a,
         G: Bifoldable,
     {
         Self::fold_left(fgab, (Self::empty(), Self::empty()), |oaob, g| {

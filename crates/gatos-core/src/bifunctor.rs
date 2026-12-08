@@ -26,6 +26,7 @@ pub trait Bifunctor: HKT2 {
     /// [`Applicative`]: super::applicative::Applicative
     fn left_lift_to<'a, A, B, C>(fab: Self::Of<A, B>) -> Self::Of<C::Of<A>, B>
     where
+        A: 'a,
         C: Applicative<'a>,
     {
         Self::left_map(fab, C::pure)

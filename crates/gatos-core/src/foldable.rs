@@ -118,6 +118,7 @@ pub trait Foldable: HKT + UnorderedFoldable {
     /// Performs a monadic left fold into monad `M`.
     fn fold_m<'a, M, A, B, F>(fa: Self::Of<A>, z: B, mut f: F) -> M::Of<B>
     where
+        B: 'a,
         M: Monad<'a>,
         F: FnMut(B, A) -> M::Of<B>,
     {
