@@ -1,3 +1,5 @@
+use std::convert::identity;
+
 use crate::{
     applicative::Applicative, flat_map::FlatMap, foldable::Foldable, functor::Functor, hkt::HKT,
     unordered_foldable::UnorderedFoldable,
@@ -28,6 +30,7 @@ pub trait Traverse<'a>: HKT + Functor<'a> + Foldable + UnorderedFoldable {
         })
     }
 
+    /// A traverse followed by flattening the inner result.
     fn flat_traverse<A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<Self::Of<B>>
     where
         Self: FlatMap<'a>,
@@ -35,5 +38,14 @@ pub trait Traverse<'a>: HKT + Functor<'a> + Foldable + UnorderedFoldable {
         G: Applicative<'a>,
     {
         G::map(Self::traverse::<_, Self::Of<B>, _, G>(fa, f), Self::flatten)
+    }
+
+    /// Thread all the `G` effects through the `F` structure to invert the structure from
+    /// `F<G<A>>` to `G<F<A>>`.
+    fn sequence<A, G>(fga: Self::Of<G::Of<A>>) -> G::Of<Self::Of<A>>
+    where
+        G: Applicative<'a>,
+    {
+        Self::traverse::<G::Of<A>, A, _, G>(fga, identity)
     }
 }
