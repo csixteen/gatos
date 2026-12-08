@@ -3,7 +3,7 @@ use crate::{
     foldable::Foldable, functor::Functor, hkt::HKT, invariant::Invariant,
     invariant_monoidal::InvariantMonoidal, monoid_k::MonoidK,
     non_empty_alternative::NonEmptyAlternative, semigroup_k::SemigroupK, semigroupal::Semigroupal,
-    unordered_foldable::UnorderedFoldable,
+    traverse::Traverse, unordered_foldable::UnorderedFoldable,
 };
 
 pub struct VecK;
@@ -131,6 +131,24 @@ impl Foldable for VecK {
 impl<'a> Alternative<'a> for VecK {}
 
 impl<'a> NonEmptyAlternative<'a> for VecK {}
+
+impl<'a> Traverse<'a> for VecK {
+    fn traverse<A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<Self::Of<B>>
+    where
+        B: 'a,
+        F: Fn(A) -> G::Of<B>,
+        G: Applicative<'a>,
+    {
+        fa.into_iter().fold(G::pure(Vec::new()), |acc, a| {
+            let gb = f(a);
+            let pair = <G as Apply<'a>>::product(acc, gb);
+            G::map(pair, |(mut values, value)| {
+                values.push(value);
+                values
+            })
+        })
+    }
+}
 
 #[cfg(test)]
 mod tests {
