@@ -37,7 +37,7 @@ where
     }
 }
 
-impl<K: Eq + Hash> Semigroupal for HashMapK<K> {
+impl<'a, K: Eq + Hash> Semigroupal<'a> for HashMapK<K> {
     fn product<A, B>(fa: Self::Of<A>, mut fb: Self::Of<B>) -> Self::Of<(A, B)> {
         fa.into_iter()
             .filter_map(|(k, a)| fb.remove(&k).map(|b| (k, (a, b))))

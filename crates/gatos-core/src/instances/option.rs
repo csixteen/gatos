@@ -31,7 +31,7 @@ impl<'a> Invariant<'a> for OptionK {
     }
 }
 
-impl Semigroupal for OptionK {
+impl<'a> Semigroupal<'a> for OptionK {
     fn product<A, B>(fa: Self::Of<A>, fb: Self::Of<B>) -> Self::Of<(A, B)> {
         Some((fa?, fb?))
     }

@@ -36,7 +36,7 @@ impl SemigroupK for VecK {
     }
 }
 
-impl Semigroupal for VecK {
+impl<'a> Semigroupal<'a> for VecK {
     fn product<A, B>(fa: Self::Of<A>, fb: Self::Of<B>) -> Self::Of<(A, B)> {
         fa.into_iter().zip(fb).collect()
     }

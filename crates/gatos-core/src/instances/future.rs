@@ -1,6 +1,6 @@
 use std::{marker::PhantomData, pin::Pin};
 
-use crate::{functor::Functor, hkt::HKT, invariant::Invariant};
+use crate::{functor::Functor, hkt::HKT, invariant::Invariant, semigroupal::Semigroupal};
 
 pub type LocalBoxFuture<'a, A> = Pin<Box<dyn Future<Output = A> + 'a>>;
 
@@ -38,5 +38,15 @@ impl<'a> Functor<'a> for LocalFutureK<'a> {
         F: FnMut(A) -> B + 'a,
     {
         Box::pin(async move { f(fa.await) })
+    }
+}
+
+impl<'a> Semigroupal<'a> for LocalFutureK<'a> {
+    fn product<A, B>(fa: Self::Of<A>, fb: Self::Of<B>) -> Self::Of<(A, B)>
+    where
+        A: 'a,
+        B: 'a,
+    {
+        Box::pin(async move { futures::join!(fa, fb) })
     }
 }

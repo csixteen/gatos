@@ -33,7 +33,7 @@ impl<'a, E> Invariant<'a> for ResultK<E> {
     }
 }
 
-impl<E> Semigroupal for ResultK<E> {
+impl<'a, E> Semigroupal<'a> for ResultK<E> {
     fn product<A, B>(fa: Self::Of<A>, fb: Self::Of<B>) -> Self::Of<(A, B)> {
         Ok((fa?, fb?))
     }
