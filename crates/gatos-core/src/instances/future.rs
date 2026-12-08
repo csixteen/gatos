@@ -1,0 +1,42 @@
+use std::{marker::PhantomData, pin::Pin};
+
+use crate::{functor::Functor, hkt::HKT, invariant::Invariant};
+
+pub type LocalBoxFuture<'a, A> = Pin<Box<dyn Future<Output = A> + 'a>>;
+
+/// For futures and closures that don't need to be [`Send`].
+// For the time being, only futures that don't need to be shared between
+// threads are supported. In order to support futures that are Send, I will
+// probably have to implement "Send friendly" type classes alongside the original
+// ones. The other solution would be to add the Send trait bounds to the existing
+// type classes, which is not ideal.
+pub struct LocalFutureK<'a>(PhantomData<&'a ()>);
+
+impl<'a> HKT for LocalFutureK<'a> {
+    type Of<A> = LocalBoxFuture<'a, A>;
+}
+
+// A future is not really Invariant, as it can transform A into B, but not B back into A for a pending future.
+// As such, we will treat it Covariant and ignore `g`.
+
+impl<'a> Invariant<'a> for LocalFutureK<'a> {
+    fn imap<A, B, F, G>(fa: Self::Of<A>, f: F, _g: G) -> Self::Of<B>
+    where
+        A: 'a,
+        F: Fn(A) -> B + 'a,
+        G: Fn(B) -> A + 'a,
+    {
+        Box::pin(async move { f(fa.await) })
+    }
+}
+
+impl<'a> Functor<'a> for LocalFutureK<'a> {
+    fn map<A, B, F>(fa: Self::Of<A>, mut f: F) -> Self::Of<B>
+    where
+        A: 'a,
+        B: 'a,
+        F: FnMut(A) -> B + 'a,
+    {
+        Box::pin(async move { f(fa.await) })
+    }
+}

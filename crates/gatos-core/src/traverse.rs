@@ -20,7 +20,8 @@ pub trait Traverse<'a>: HKT + Functor<'a> + Foldable + UnorderedFoldable {
     fn traverse_tap<A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<Self::Of<A>>
     where
         Self: Sized,
-        A: Clone,
+        A: Clone + 'a,
+        B: 'a,
         F: Fn(A) -> G::Of<B>,
         G: Applicative<'a>,
     {
@@ -33,7 +34,10 @@ pub trait Traverse<'a>: HKT + Functor<'a> + Foldable + UnorderedFoldable {
     /// A traverse followed by flattening the inner result.
     fn flat_traverse<A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<Self::Of<B>>
     where
-        Self: FlatMap<'a>,
+        Self: FlatMap<'a> + 'a,
+        <Self as HKT>::Of<B>: 'a,
+        <Self as HKT>::Of<Self::Of<B>>: 'a,
+        B: 'a,
         F: Fn(A) -> G::Of<Self::Of<B>>,
         G: Applicative<'a>,
     {

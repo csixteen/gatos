@@ -12,6 +12,7 @@ pub trait Applicative<'a>: HKT + Apply<'a> + InvariantMonoidal<'a> {
     fn unless_a<A, F>(cond: bool, f: F) -> Self::Of<()>
     where
         Self: Sized,
+        A: 'a,
         F: Fn() -> Self::Of<A>,
     {
         if cond {
@@ -25,6 +26,7 @@ pub trait Applicative<'a>: HKT + Apply<'a> + InvariantMonoidal<'a> {
     fn when_a<A, F>(cond: bool, f: F) -> Self::Of<()>
     where
         Self: Sized,
+        A: 'a,
         F: Fn() -> Self::Of<A>,
     {
         if cond {

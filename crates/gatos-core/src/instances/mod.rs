@@ -1,3 +1,4 @@
+pub mod future;
 pub mod invariant_semigroupal;
 pub mod map;
 pub mod option;

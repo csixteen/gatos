@@ -18,6 +18,7 @@ pub trait Apply<'a>: HKT + Functor<'a> + InvariantSemigroupal<'a> {
     fn product_r<A, B>(fa: Self::Of<A>, fb: Self::Of<B>) -> Self::Of<B>
     where
         Self: Sized,
+        A: 'a,
     {
         let ff = Self::r#as(fa, |b| b);
         Self::ap(ff, fb)
@@ -26,6 +27,7 @@ pub trait Apply<'a>: HKT + Functor<'a> + InvariantSemigroupal<'a> {
     fn product<A, B>(fa: Self::Of<A>, fb: Self::Of<B>) -> Self::Of<(A, B)>
     where
         Self: Sized,
+        A: 'a,
     {
         let ff = Self::map(fa, |a| move |b| (a, b));
         Self::ap(ff, fb)
@@ -34,7 +36,10 @@ pub trait Apply<'a>: HKT + Functor<'a> + InvariantSemigroupal<'a> {
     fn map2<A, B, F, Z>(fa: Self::Of<A>, fb: Self::Of<B>, f: F) -> Self::Of<Z>
     where
         Self: Sized,
-        F: TupledFunction2<A, B, Z>,
+        A: 'a,
+        B: 'a,
+        Z: 'a,
+        F: TupledFunction2<A, B, Z> + 'a,
     {
         let p = <Self as Apply>::product(fa, fb);
         Self::map(p, f.tupled())

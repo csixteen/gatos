@@ -10,6 +10,7 @@ pub trait ApplicativeError<'a, E>: Applicative<'a> {
     fn raise_when<A>(cond: bool, e: E) -> Self::Of<()>
     where
         Self: Sized,
+        A: 'a,
         E: Clone,
     {
         Self::when_a(cond, || Self::raise_error::<A>(e.clone()))
@@ -19,6 +20,7 @@ pub trait ApplicativeError<'a, E>: Applicative<'a> {
     fn raise_unless<A>(cond: bool, e: E) -> Self::Of<()>
     where
         Self: Sized,
+        A: 'a,
         E: Clone,
     {
         Self::unless_a(cond, || Self::raise_error::<A>(e.clone()))
