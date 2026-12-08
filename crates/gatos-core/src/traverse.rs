@@ -1,0 +1,39 @@
+use crate::{
+    applicative::Applicative, flat_map::FlatMap, foldable::Foldable, functor::Functor, hkt::HKT,
+    unordered_foldable::UnorderedFoldable,
+};
+
+pub trait Traverse<'a>: HKT + Functor<'a> + Foldable + UnorderedFoldable {
+    /// Given a function that returns a `G` effect, thread this effect through the
+    /// running of this function on every value in `F`, returning an `F<B>` in `G`
+    /// context.
+    fn traverse<A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<Self::Of<B>>
+    where
+        F: Fn(A) -> G::Of<B>,
+        G: Applicative<'a>;
+
+    /// Given a function which returns a `G` effect, thread this effect through the
+    /// running of this function on every value in `F`, returning an `F<A>` in `G`
+    /// context, ignoring the values returned by provided function.
+    fn traverse_tap<A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<Self::Of<A>>
+    where
+        Self: Sized,
+        A: Clone,
+        F: Fn(A) -> G::Of<B>,
+        G: Applicative<'a>,
+    {
+        Self::traverse::<_, _, _, G>(fa, |a| {
+            let original = a.clone();
+            G::map(f(a), move |_| original.clone())
+        })
+    }
+
+    fn flat_traverse<A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<Self::Of<B>>
+    where
+        Self: FlatMap<'a>,
+        F: Fn(A) -> G::Of<Self::Of<B>>,
+        G: Applicative<'a>,
+    {
+        G::map(Self::traverse::<_, Self::Of<B>, _, G>(fa, f), Self::flatten)
+    }
+}
