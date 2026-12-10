@@ -2,18 +2,6 @@ use std::ops::Neg;
 
 use crate::{group::Group, monoid::Monoid, semigroup::Semigroup};
 
-impl Semigroup for f32 {
-    fn combine(self, right: Self) -> Self {
-        self + right
-    }
-}
-
-impl Semigroup for f64 {
-    fn combine(self, right: Self) -> Self {
-        self + right
-    }
-}
-
 macro_rules! semigroup_impl {
     ($($type:ty),*) => {$(
         impl Semigroup for $type {
@@ -39,7 +27,7 @@ macro_rules! monoid_impl {
 }
 
 monoid_impl!(
-    i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64
+    i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize
 );
 
 macro_rules! group_impl {
@@ -52,4 +40,4 @@ macro_rules! group_impl {
     )*};
 }
 
-group_impl!(i8, i16, i32, i64, i128, isize, f32, f64);
+group_impl!(i8, i16, i32, i64, i128, isize);

@@ -41,5 +41,6 @@ gatos-strategy = { path = "./crates/gatos-strategy" }
 # other
 futures = "0.3"
 num = "0.4.3"
+paste = "1.0"
 proptest = "1.12"
 tokio = "1.5"
