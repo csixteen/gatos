@@ -13,6 +13,7 @@ pub type LocalBoxFuture<'a, A> = Pin<Box<dyn Future<Output = A> + 'a>>;
 // probably have to implement "Send friendly" type classes alongside the original
 // ones. The other solution would be to add the Send trait bounds to the existing
 // type classes, which is not ideal.
+#[derive(Default)]
 pub struct LocalFutureK<'a>(PhantomData<&'a ()>);
 
 impl<'a> LocalFutureK<'a> {

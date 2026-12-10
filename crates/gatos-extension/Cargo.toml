@@ -1,0 +1,16 @@
+[package]
+name = "gatos-extension"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+gatos-core.workspace = true
+gatos-kernel.workspace = true
+gatos-prim.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }
