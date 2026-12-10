@@ -14,22 +14,56 @@ where
     }
 }
 
+// THOUGHT: maybe?
+// #[derive(SemigroupLaws(String))]
+// struct StringSemigroupLaws;
+//
+// or
+//
+// #[derive(SemigroupLaws)]
+// struct StringSemigroupLaws(String);
+//
+// #[derive(SemigroupLaws)]
+// #[law(T in [i8, i16, i32])]
+// struct OptionSemigroupLaws<T>(Option<T>);
+//
+// #[derive(SemigroupLaws)]
+// #[law(
+//     T in [i8, i16, i32],
+//     E = (),
+// )]
+// struct ResultSemigroupLaws<T, E>(Result<T, E>);
+
 #[cfg(test)]
 mod tests {
+    use std::{collections::HashSet, hash::Hash};
+
     use paste::paste;
-    use proptest::prelude::*;
-    use proptest::proptest;
+    use proptest::{
+        collection::{hash_set, vec},
+        prelude::*,
+        proptest,
+    };
 
     use super::*;
 
     struct StringSemigroupLaws;
     struct OptionSemigroupLaws;
+    struct ResultSemigroupLaws;
+    struct VecSemigroupLaws;
+    struct HashSetSemigroupLaws;
 
     impl SemigroupLaws<String> for StringSemigroupLaws {}
     impl<T> SemigroupLaws<Option<T>> for OptionSemigroupLaws where
         T: Semigroup + Debug + Clone + PartialEq
     {
     }
+    impl<T> SemigroupLaws<Result<T, ()>> for ResultSemigroupLaws where
+        T: Semigroup + Debug + Clone + PartialEq
+    {
+    }
+    impl<T> SemigroupLaws<Vec<T>> for VecSemigroupLaws where T: Debug + Clone + PartialEq {}
+    impl<T> SemigroupLaws<HashSet<T>> for HashSetSemigroupLaws where T: Debug + Clone + Eq + Hash {}
 
     macro_rules! number_semigroup_laws {
         ( $( $t:ident ),+ $(,)* ) => {
@@ -73,6 +107,33 @@ mod tests {
             c in any::<Option<i32>>(),
         ) {
             OptionSemigroupLaws::associativity(a, b, c);
+        }
+
+        #[test]
+        fn result_i32_associativity(
+            a in any::<Result<i32, ()>>(),
+            b in any::<Result<i32, ()>>(),
+            c in any::<Result<i32, ()>>(),
+        ) {
+            ResultSemigroupLaws::associativity(a, b, c);
+        }
+
+        #[test]
+        fn vec_i32_associativity(
+            xs in vec(any::<i32>(), 0..100),
+            ys in vec(any::<i32>(), 0..100),
+            ws in vec(any::<i32>(), 0..100),
+        ) {
+            VecSemigroupLaws::associativity(xs, ys, ws);
+        }
+
+        #[test]
+        fn set_i32_associativity(
+            xs in hash_set(any::<i32>(), 0..100),
+            ys in hash_set(any::<i32>(), 0..100),
+            ws in hash_set(any::<i32>(), 0..100),
+        ) {
+            HashSetSemigroupLaws::associativity(xs, ys, ws);
         }
     }
 }
