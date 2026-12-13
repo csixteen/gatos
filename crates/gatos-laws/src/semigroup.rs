@@ -75,8 +75,10 @@ mod tests {
         T: Semigroup + Debug + Clone + PartialEq
     {
     }
-    impl<T> SemigroupLaws<Result<T, ()>> for ResultSemigroupLaws where
-        T: Semigroup + Debug + Clone + PartialEq
+    impl<T, E> SemigroupLaws<Result<T, E>> for ResultSemigroupLaws
+    where
+        T: Semigroup + Debug + Clone + PartialEq,
+        E: Clone + Debug + PartialEq,
     {
     }
     impl<T> SemigroupLaws<Vec<T>> for VecSemigroupLaws where T: Debug + Clone + PartialEq {}
