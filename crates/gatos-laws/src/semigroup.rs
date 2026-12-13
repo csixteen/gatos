@@ -1,4 +1,4 @@
-use std::fmt::Debug;
+use std::{fmt::Debug, num::NonZeroUsize};
 
 use gatos_kernel::semigroup::Semigroup;
 
@@ -11,6 +11,23 @@ where
         let right = a.combine(b.combine(c));
 
         assert_eq!(left, right);
+    }
+
+    fn repeat_1(a: S) {
+        let res = S::combine_n(
+            a.clone(),
+            NonZeroUsize::try_from(1).expect("valid non-zero usize"),
+        );
+        assert_eq!(a, res);
+    }
+
+    fn repeat_2(a: S) {
+        let res1 = S::combine_n(
+            a.clone(),
+            NonZeroUsize::try_from(2).expect("valid non-zero usize"),
+        );
+        let res2 = S::combine(a.clone(), a.clone());
+        assert_eq!(res1, res2);
     }
 }
 
@@ -97,7 +114,9 @@ mod tests {
     proptest! {
         #[test]
         fn string_associativity(a in ".*", b in ".*", c in ".*") {
-            StringSemigroupLaws::associativity(a, b, c);
+            StringSemigroupLaws::associativity(a.clone(), b, c);
+            StringSemigroupLaws::repeat_1(a.clone());
+            StringSemigroupLaws::repeat_2(a);
         }
 
         #[test]
@@ -107,6 +126,8 @@ mod tests {
             c in any::<Option<i32>>(),
         ) {
             OptionSemigroupLaws::associativity(a, b, c);
+            OptionSemigroupLaws::repeat_1(a);
+            OptionSemigroupLaws::repeat_2(a);
         }
 
         #[test]
@@ -116,6 +137,8 @@ mod tests {
             c in any::<Result<i32, ()>>(),
         ) {
             ResultSemigroupLaws::associativity(a, b, c);
+            ResultSemigroupLaws::repeat_1(a);
+            ResultSemigroupLaws::repeat_2(a);
         }
 
         #[test]
@@ -124,7 +147,9 @@ mod tests {
             ys in vec(any::<i32>(), 0..100),
             ws in vec(any::<i32>(), 0..100),
         ) {
-            VecSemigroupLaws::associativity(xs, ys, ws);
+            VecSemigroupLaws::associativity(xs.clone(), ys, ws);
+            VecSemigroupLaws::repeat_1(xs.clone());
+            VecSemigroupLaws::repeat_2(xs);
         }
 
         #[test]
