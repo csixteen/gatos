@@ -4,6 +4,7 @@ pub mod applicative_error;
 pub mod apply;
 pub mod bifoldable;
 pub mod bifunctor;
+pub mod ext;
 pub mod flat_map;
 pub mod foldable;
 pub mod functor;
