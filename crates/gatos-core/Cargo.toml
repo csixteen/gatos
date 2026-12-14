@@ -14,6 +14,5 @@ gatos-prim.workspace = true
 num.workspace = true
 
 [dev-dependencies]
-gatos-strategy.workspace = true
 proptest.workspace = true
 tokio = { workspace = true, features = ["macros", "rt"] }

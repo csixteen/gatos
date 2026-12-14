@@ -9,6 +9,7 @@ workspace = true
 
 [dependencies]
 gatos-kernel.workspace = true
+gatos-core.workspace = true
 
 [dev-dependencies]
 paste.workspace = true

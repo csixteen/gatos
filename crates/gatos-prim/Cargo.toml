@@ -10,5 +10,4 @@ workspace = true
 [dependencies]
 
 [dev-dependencies]
-gatos-strategy.workspace = true
 proptest.workspace = true
