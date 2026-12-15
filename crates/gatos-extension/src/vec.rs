@@ -1,4 +1,4 @@
-use gatos_core::{applicative::Applicative, instances::vec::VecK, traverse::Traverse};
+use gatos_core::{applicative::Applicative, ext::VecTraverseExt as _};
 
 // NOTE: this is just a little experiment to try and improve the ergonomics of the library.
 // Without these extension traits, lots of turbo fishing and verbosity is needed to use the type classes.
@@ -19,7 +19,7 @@ impl<A> VecTraverseWith<A> for Vec<A> {
         G: Applicative<'a>,
         F: Fn(A) -> G::Of<B>,
     {
-        <VecK as Traverse<'a>>::traverse::<A, B, F, G>(self, f)
+        self.traverse::<B, _, G>(f)
     }
 }
 

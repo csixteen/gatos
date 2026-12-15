@@ -1,3 +1,4 @@
 mod option;
+mod vec;
 
-pub use option::*;
+pub use self::{option::*, vec::*};

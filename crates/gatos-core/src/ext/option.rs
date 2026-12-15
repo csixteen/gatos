@@ -1,4 +1,9 @@
-use crate::{apply::Apply, instances::option::OptionK, invariant::Invariant};
+use gatos_kernel::commutative_monoid::CommutativeMonoid;
+
+use crate::{
+    applicative::Applicative, apply::Apply, instances::option::OptionK, invariant::Invariant,
+    unordered_foldable::UnorderedFoldable,
+};
 
 pub trait OptionInvariantExt<T> {
     fn imap<B, F, G>(self, f: F, g: G) -> Option<B>
@@ -32,13 +37,40 @@ impl<T> OptionApplyExt<T> for Option<T> {
     }
 }
 
+pub trait OptionApplicativeExt<T> {
+    fn pure(t: T) -> Option<T>;
+}
+
+impl<T> OptionApplicativeExt<T> for Option<T> {
+    fn pure(t: T) -> Option<T> {
+        OptionK::pure(t)
+    }
+}
+
+pub trait OptionUnorderedFoldableExt<T> {
+    fn unordered_fold_map<B, F>(self, f: F) -> B
+    where
+        B: CommutativeMonoid,
+        F: Fn(T) -> B;
+}
+
+impl<T> OptionUnorderedFoldableExt<T> for Option<T> {
+    fn unordered_fold_map<B, F>(self, f: F) -> B
+    where
+        B: CommutativeMonoid,
+        F: Fn(T) -> B,
+    {
+        OptionK::unordered_fold_map(self, f)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
     fn option_apply() {
-        let fa = Some(2);
+        let fa = Option::<i32>::pure(2);
         let ff = Some(|x: i32| x + 1);
         assert_eq!(Some(3), fa.ap(ff))
     }

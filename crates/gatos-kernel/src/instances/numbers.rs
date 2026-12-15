@@ -1,6 +1,8 @@
-use std::ops::Neg;
-
 use crate::{group::Group, monoid::Monoid, semigroup::Semigroup};
+
+// NOTE: fixed-width signed integers form a valid `Group` if they are also a
+// `Semigroup` that uses `wrapping_add` as `combine()`. In that case, the `inverse()`
+// must be `wrapping_neg`.
 
 macro_rules! semigroup_impl {
     ($($type:ty),*) => {$(
@@ -34,7 +36,7 @@ macro_rules! group_impl {
     ($($type:ty),*) => {$(
         impl Group for $type {
             fn inverse(self) -> Self {
-                self.neg()
+                self.wrapping_neg()
             }
         }
     )*};
