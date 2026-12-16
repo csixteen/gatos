@@ -7,6 +7,10 @@ publish = false
 [lints]
 workspace = true
 
+[[example]]
+name = "codec"
+test = true
+
 [dependencies]
 gatos-kernel.workspace = true
 gatos-core.workspace = true
