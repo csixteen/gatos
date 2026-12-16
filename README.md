@@ -15,4 +15,5 @@ This is highly experimental, a little playground to learn more about Category Th
 | InvariantSemigroupal | :white_check_mark: | :x: |
 | Monoid | :white_check_mark: | :white_check_mark: |
 | Semigroup | :white_check_mark: | :white_check_mark: |
+| SemigroupK | :white_check_mark: | :white_check_mark: |
 | Semigroupal | :white_check_mark: | :x: |

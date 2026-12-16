@@ -8,11 +8,6 @@ resolver = "2"
 # Specific built-in lints
 rust.rust_2018_idioms.level = "warn"
 
-# `coverage`, `tokio_unstable`, etc. are custom cfg names we set intentionally (the latter via
-# rustflags), not built-in cfgs. We must register them here or `unexpected_cfgs` warns on every
-# use.
-rust.unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(coverage)' ] }
-
 # Clippy lint groups (priority set to -1 so that more specific lints be able to override them).
 clippy.complexity = { level = "warn", priority = -1 }
 clippy.correctness = { level = "warn", priority = -1 }
@@ -34,6 +29,7 @@ clippy.unwrap_used.level = "warn"
 [workspace.dependencies]
 # gatos
 gatos-core = { path = "./crates/gatos-core" }
+gatos-extension = { path = "./crates/gatos-extension" }
 gatos-kernel = { path = "./crates/gatos-kernel" }
 gatos-prim = { path = "./crates/gatos-prim" }
 

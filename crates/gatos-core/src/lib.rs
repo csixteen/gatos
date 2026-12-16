@@ -18,5 +18,6 @@ pub mod monoid_k;
 pub mod non_empty_alternative;
 pub mod semigroup_k;
 pub mod semigroupal;
+pub mod syntax;
 pub mod traverse;
 pub mod unordered_foldable;

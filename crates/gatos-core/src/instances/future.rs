@@ -29,8 +29,8 @@ impl<'a> HKT for LocalFutureK<'a> {
     type Of<A> = LocalBoxFuture<'a, A>;
 }
 
-// A future is not really Invariant, as it can transform A into B, but not B back into A for a pending future.
-// As such, we will treat it Covariant and ignore `g`.
+// A future is not really Invariant, as it can transform A into B, but not B back into A for a
+// pending future. As such, we will treat it Covariant and ignore `g`.
 
 impl<'a> Invariant<'a> for LocalFutureK<'a> {
     fn imap<A, B, F, G>(fa: Self::Of<A>, f: F, _g: G) -> Self::Of<B>
