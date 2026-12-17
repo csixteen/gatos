@@ -7,7 +7,12 @@ publish = false
 [lints]
 workspace = true
 
+[[bench]]
+name = "compose"
+harness = false
+
 [dependencies]
 
 [dev-dependencies]
+criterion.workspace = true
 proptest.workspace = true
