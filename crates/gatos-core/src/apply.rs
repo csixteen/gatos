@@ -1,4 +1,4 @@
-use gatos_prim::function::TupledFunction2;
+use gatos_prim::function::tupled;
 
 use crate::{functor::Functor, hkt::HKT, invariant_semigroupal::InvariantSemigroupal};
 
@@ -42,9 +42,9 @@ pub trait Apply<'a>: HKT + Functor<'a> + InvariantSemigroupal<'a> {
         A: 'a,
         B: 'a,
         Z: 'a,
-        F: TupledFunction2<A, B, Z> + 'a,
+        F: Fn(A, B) -> Z + 'a,
     {
         let p = <Self as Apply>::product(fa, fb);
-        Self::map(p, f.tupled())
+        Self::map(p, tupled(f))
     }
 }

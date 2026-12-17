@@ -54,6 +54,13 @@ pub mod kernel {
     }
 }
 
+pub mod laws {
+    pub use gatos_laws::{
+        group::GroupLaws, invariant::InvariantLaws, monoid::MonoidLaws, semigroup::SemigroupLaws,
+        semigroup_k::SemigroupKLaws,
+    };
+}
+
 /// Sequences dependent computations using something similar to Haskell's `do` notation.
 ///
 /// Start the block with a marker type such as [`OptionK`], [`ResultK<E>`], or [`VecK`], followed by
@@ -82,7 +89,7 @@ pub mod kernel {
 /// ### Validate and parse a `Result`
 ///
 /// ```
-/// use gatos::{_do, core::instances::ResultK};
+/// use gatos::{_do, core::witnesses::ResultK};
 ///
 /// fn parse_port(line: &str) -> Result<u16, &'static str> {
 ///     _do! {
@@ -104,7 +111,7 @@ pub mod kernel {
 /// ### End with an existing `Option`
 ///
 /// ```
-/// use gatos::{_do, core::instances::OptionK};
+/// use gatos::{_do, core::witnesses::OptionK};
 ///
 /// fn first_word_len(line: Option<&str>) -> Option<usize> {
 ///     _do! {
@@ -120,9 +127,9 @@ pub mod kernel {
 /// assert_eq!(first_word_len(None), None);
 /// ```
 ///
-/// [`OptionK`]: crate::instances::option::OptionK
-/// [`ResultK<E>`]: crate::instances::result::ResultK
-/// [`VecK`]: crate::instances::vec::VecK
+/// [`OptionK`]: crate::witnesses::option::OptionK
+/// [`ResultK<E>`]: crate::witnesses::result::ResultK
+/// [`VecK`]: crate::witnesses::vec::VecK
 /// [`FlatMap::flat_map`]: crate::flat_map::FlatMap::flat_map
 #[doc(inline)]
 pub use gatos_core::_do;

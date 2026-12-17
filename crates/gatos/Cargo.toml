@@ -9,6 +9,6 @@ workspace = true
 
 [dependencies]
 gatos-core.workspace = true
-gatos-extension.workspace = true
 gatos-kernel.workspace = true
+gatos-laws.workspace = true
 gatos-prim.workspace = true

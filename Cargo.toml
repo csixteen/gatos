@@ -29,8 +29,9 @@ clippy.unwrap_used.level = "warn"
 [workspace.dependencies]
 # gatos
 gatos-core = { path = "./crates/gatos-core" }
-gatos-extension = { path = "./crates/gatos-extension" }
+# gatos-extension = { path = "./crates/gatos-extension" }
 gatos-kernel = { path = "./crates/gatos-kernel" }
+gatos-laws = { path = "./crates/gatos-laws" }
 gatos-prim = { path = "./crates/gatos-prim" }
 
 # other
