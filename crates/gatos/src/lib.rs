@@ -22,8 +22,12 @@ pub mod core {
         unordered_foldable::UnorderedFoldable,
     };
 
-    pub mod instances {
-        pub use gatos_core::instances::{
+    pub mod ext {
+        pub use gatos_core::ext::*;
+    }
+
+    pub mod witnesses {
+        pub use gatos_core::witnesses::{
             future::{LocalBoxFuture, LocalFutureK},
             invariant_semigroupal,
             map::HashMapK,

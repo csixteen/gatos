@@ -1,8 +1,8 @@
 use gatos_kernel::commutative_monoid::CommutativeMonoid;
 
 use crate::{
-    applicative::Applicative, apply::Apply, instances::vec::VecK, invariant::Invariant,
-    semigroupal::Semigroupal, traverse::Traverse, unordered_foldable::UnorderedFoldable,
+    applicative::Applicative, apply::Apply, invariant::Invariant, semigroupal::Semigroupal,
+    traverse::Traverse, unordered_foldable::UnorderedFoldable, witnesses::vec::VecK,
 };
 
 pub trait VecInvariantExt<T> {

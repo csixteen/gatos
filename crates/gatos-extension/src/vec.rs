@@ -25,7 +25,7 @@ impl<A> VecTraverseWith<A> for Vec<A> {
 
 #[cfg(test)]
 mod tests {
-    use gatos_core::instances::future::LocalFutureK;
+    use gatos_core::witnesses::future::LocalFutureK;
 
     use crate::vec::VecTraverseWith;
 

@@ -20,7 +20,7 @@ where
 mod tests {
     use std::{collections::HashMap, hash::Hash};
 
-    use gatos_core::instances::{map::HashMapK, option::OptionK, result::ResultK, vec::VecK};
+    use gatos_core::witnesses::{map::HashMapK, option::OptionK, result::ResultK, vec::VecK};
     use proptest::{
         collection::{hash_map, vec},
         prelude::*,

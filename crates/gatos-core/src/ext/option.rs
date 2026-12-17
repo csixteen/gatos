@@ -1,8 +1,8 @@
 use gatos_kernel::commutative_monoid::CommutativeMonoid;
 
 use crate::{
-    applicative::Applicative, apply::Apply, instances::option::OptionK, invariant::Invariant,
-    unordered_foldable::UnorderedFoldable,
+    applicative::Applicative, apply::Apply, invariant::Invariant,
+    unordered_foldable::UnorderedFoldable, witnesses::option::OptionK,
 };
 
 pub trait OptionInvariantExt<T> {

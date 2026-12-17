@@ -19,7 +19,7 @@ where
 
 #[cfg(test)]
 mod tests {
-    use gatos_core::instances::{option::OptionK, result::ResultK, vec::VecK};
+    use gatos_core::witnesses::{option::OptionK, result::ResultK, vec::VecK};
     use proptest::{collection::vec, prelude::*, proptest};
 
     use super::*;

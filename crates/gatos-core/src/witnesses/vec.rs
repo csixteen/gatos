@@ -153,7 +153,7 @@ impl<'a> Traverse<'a> for VecK {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::instances::{future::LocalFutureK, option::OptionK};
+    use crate::witnesses::{future::LocalFutureK, option::OptionK};
 
     #[test]
     fn test_vec_fold_a() {
