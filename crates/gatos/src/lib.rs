@@ -63,14 +63,15 @@ pub mod laws {
 
 /// Sequences dependent computations using something similar to Haskell's `do` notation.
 ///
-/// Start the block with a marker type such as [`OptionK`], [`ResultK<E>`], or [`VecK`], followed by
-/// a semicolon. The marker identifies the "type constructor" used by the block. For example,
-/// [`ResultK<E>`] represents the constructor that maps `A` to [`Result<A, E>`] (`E` is fixed.
+/// Start the block with a marker type such as [`OptionK`], [`ResultK<E>`], or [`VecK`],
+/// followed by a semicolon. The marker identifies the "type constructor" used by the block.
+/// For example, [`ResultK<E>`] represents the constructor that maps `A` to [`Result<A, E>`]
+/// (`E` is fixed.
 ///
 /// ## Haskell's `do` notation
 ///
-/// The following is an attempt at drawing a parallel with Haskell (`rest` refers to the remainder
-/// of the block)
+/// The following is an attempt at drawing a parallel with Haskell (`rest` refers to the
+/// remainder of the block)
 ///
 /// | `_do!` form | Name | Haskell equivalent |
 /// | --- | --- | --- |
@@ -81,8 +82,8 @@ pub mod laws {
 /// | `return value;` | Lift a pure value | `pure value` (typically `return value`) |
 /// | `action` | Final action | `do { action }` reduces to `action`. |
 ///
-/// Both bind forms and sequencing use [`FlatMap::flat_map`]. The continuation receives a value in
-/// the named bind and discards it in the other two forms.
+/// Both bind forms and sequencing use [`FlatMap::flat_map`]. The continuation receives a value
+/// in the named bind and discards it in the other two forms.
 ///
 /// ## Examples
 ///
@@ -125,6 +126,21 @@ pub mod laws {
 /// assert_eq!(first_word_len(Some("hello world")), Some(5));
 /// assert_eq!(first_word_len(Some("   ")), None);
 /// assert_eq!(first_word_len(None), None);
+/// ```
+///
+/// ### Branch over a `Vec`
+///
+/// ```
+/// use gatos::{_do, core::witnesses::VecK};
+///
+/// let sums = _do! {
+///     VecK;
+///     x <- vec![1, 2];
+///     y <- vec![10, 20];
+///     return x + y;
+/// };
+///
+/// assert_eq!(sums, vec![11, 21, 12, 22]);
 /// ```
 ///
 /// [`OptionK`]: crate::witnesses::option::OptionK

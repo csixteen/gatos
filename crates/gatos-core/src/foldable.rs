@@ -142,7 +142,7 @@ pub trait Foldable: HKT + UnorderedFoldable {
 
     fn fold_a<'a, A, G>(fga: Self::Of<G::Of<A>>) -> G::Of<A>
     where
-        A: Monoid + 'a,
+        A: Monoid + Clone + 'a,
         G: Applicative<'a> + HKT,
     {
         Self::fold_map_a::<G::Of<A>, A, _, G>(fga, identity)
@@ -152,7 +152,7 @@ pub trait Foldable: HKT + UnorderedFoldable {
     /// values using the given [`Monoid`] instance.
     fn fold_map_a<'a, A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<B>
     where
-        B: Monoid + 'a,
+        B: Monoid + Clone + 'a,
         F: Fn(A) -> G::Of<B>,
         G: Applicative<'a>,
     {

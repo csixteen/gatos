@@ -14,13 +14,13 @@ pub trait FlatMap<'a>: HKT + Apply<'a> {
         Self::flat_map(ffa, identity)
     }
 
-    fn map2<A, B, Z, F>(fa: Self::Of<A>, fb: Self::Of<B>, f: F) -> Self::Of<Z>
+    fn map2<A, B, Z, F>(fa: Self::Of<A>, fb: Self::Of<B>, mut f: F) -> Self::Of<Z>
     where
         Self: Sized,
         A: Clone + 'a,
-        B: 'a,
+        B: Clone + 'a,
         Z: 'a,
-        F: Fn(A, B) -> Z + 'a,
+        F: FnMut(A, B) -> Z + 'a,
         Self::Of<B>: Clone,
     {
         let pair = <Self as Apply>::product(fa, fb);
@@ -38,7 +38,7 @@ pub trait FlatMap<'a>: HKT + Apply<'a> {
     where
         Self: Sized,
         A: Clone + 'a,
-        B: 'a,
+        B: Clone + 'a,
         Self::Of<B>: Clone,
     {
         <Self as FlatMap>::map2(fa, fb, |a, _| a)

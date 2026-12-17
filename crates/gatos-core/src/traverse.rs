@@ -11,7 +11,7 @@ pub trait Traverse<'a>: HKT + Functor<'a> + Foldable + UnorderedFoldable {
     /// context.
     fn traverse<A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<Self::Of<B>>
     where
-        B: 'a,
+        B: Clone + 'a,
         F: Fn(A) -> G::Of<B>,
         G: Applicative<'a>;
 
@@ -36,7 +36,7 @@ pub trait Traverse<'a>: HKT + Functor<'a> + Foldable + UnorderedFoldable {
     fn flat_traverse<A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<Self::Of<B>>
     where
         Self: FlatMap<'a> + 'a,
-        <Self as HKT>::Of<B>: 'a,
+        <Self as HKT>::Of<B>: Clone + 'a,
         <Self as HKT>::Of<Self::Of<B>>: 'a,
         B: 'a,
         F: Fn(A) -> G::Of<Self::Of<B>>,
@@ -49,7 +49,7 @@ pub trait Traverse<'a>: HKT + Functor<'a> + Foldable + UnorderedFoldable {
     /// `F<G<A>>` to `G<F<A>>`.
     fn sequence<A, G>(fga: Self::Of<G::Of<A>>) -> G::Of<Self::Of<A>>
     where
-        A: 'a,
+        A: Clone + 'a,
         G: Applicative<'a>,
     {
         Self::traverse::<G::Of<A>, A, _, G>(fga, identity)

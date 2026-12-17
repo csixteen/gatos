@@ -1,13 +1,14 @@
 use gatos_core::{applicative::Applicative, ext::VecTraverseExt as _};
 
 // NOTE: this is just a little experiment to try and improve the ergonomics of the library.
-// Without these extension traits, lots of turbo fishing and verbosity is needed to use the type classes.
-// Instead, I can try and pass a "witness" (the effect constructor), for example `LocalFutureK`, so that
-// Rust can infer `G` from the argument. See the tests module for an example.
+// Without these extension traits, lots of turbo fishing and verbosity is needed to use the type
+// classes. Instead, I can try and pass a "witness" (the effect constructor), for example
+// `LocalFutureK`, so that Rust can infer `G` from the argument. See the tests module for an
+// example.
 pub trait VecTraverseWith<A> {
     fn traverse_with<'a, G, B, F>(self, _effect: G, f: F) -> G::Of<Vec<B>>
     where
-        B: 'a,
+        B: Clone + 'a,
         G: Applicative<'a>,
         F: Fn(A) -> G::Of<B>;
 }
@@ -15,7 +16,7 @@ pub trait VecTraverseWith<A> {
 impl<A> VecTraverseWith<A> for Vec<A> {
     fn traverse_with<'a, G, B, F>(self, _effect: G, f: F) -> G::Of<Vec<B>>
     where
-        B: 'a,
+        B: Clone + 'a,
         G: Applicative<'a>,
         F: Fn(A) -> G::Of<B>,
     {

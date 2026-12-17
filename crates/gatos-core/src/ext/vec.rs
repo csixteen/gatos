@@ -23,11 +23,11 @@ impl<T> VecInvariantExt<T> for Vec<T> {
 }
 
 pub trait VecSemigroupalExt<T> {
-    fn product<B>(self, fb: Vec<B>) -> Vec<(T, B)>;
+    fn product<B: Clone>(self, fb: Vec<B>) -> Vec<(T, B)>;
 }
 
-impl<T> VecSemigroupalExt<T> for Vec<T> {
-    fn product<B>(self, fb: Vec<B>) -> Vec<(T, B)> {
+impl<T: Clone> VecSemigroupalExt<T> for Vec<T> {
+    fn product<B: Clone>(self, fb: Vec<B>) -> Vec<(T, B)> {
         <VecK as Semigroupal>::product(self, fb)
     }
 }
@@ -35,13 +35,13 @@ impl<T> VecSemigroupalExt<T> for Vec<T> {
 pub trait VecApplyExt<T> {
     fn ap<B, F>(self, ff: Vec<F>) -> Vec<B>
     where
-        F: FnOnce(T) -> B;
+        F: FnMut(T) -> B;
 }
 
-impl<T> VecApplyExt<T> for Vec<T> {
+impl<T: Clone> VecApplyExt<T> for Vec<T> {
     fn ap<B, F>(self, ff: Vec<F>) -> Vec<B>
     where
-        F: FnOnce(T) -> B,
+        F: FnMut(T) -> B,
     {
         VecK::ap(ff, self)
     }
@@ -77,7 +77,7 @@ impl<T> VecUnorderedFoldableExt<T> for Vec<T> {
 pub trait VecTraverseExt<T> {
     fn traverse<'a, B, F, G>(self, f: F) -> G::Of<Vec<B>>
     where
-        B: 'a,
+        B: Clone + 'a,
         F: Fn(T) -> G::Of<B>,
         G: Applicative<'a>;
 }
@@ -85,7 +85,7 @@ pub trait VecTraverseExt<T> {
 impl<T> VecTraverseExt<T> for Vec<T> {
     fn traverse<'a, B, F, G>(self, f: F) -> G::Of<Vec<B>>
     where
-        B: 'a,
+        B: Clone + 'a,
         F: Fn(T) -> G::Of<B>,
         G: Applicative<'a>,
     {

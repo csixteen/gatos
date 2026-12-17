@@ -37,14 +37,31 @@ impl SemigroupK for VecK {
 }
 
 impl<'a> Semigroupal<'a> for VecK {
-    fn product<A, B>(fa: Self::Of<A>, fb: Self::Of<B>) -> Self::Of<(A, B)> {
-        fa.into_iter().zip(fb).collect()
+    fn product<A, B>(fa: Self::Of<A>, mut fb: Self::Of<B>) -> Self::Of<(A, B)>
+    where
+        A: Clone,
+        B: Clone,
+    {
+        let mut left = fa.into_iter();
+        let (Some(last_a), Some(last_b)) = (left.next_back(), fb.pop()) else {
+            return Vec::new();
+        };
+        let mut res = Vec::new();
+
+        for a in left {
+            res.extend(fb.iter().map(|b| (a.clone(), b.clone())));
+        }
+
+        res.extend(fb.into_iter().map(|b| (last_a.clone(), b)));
+        res.push((last_a, last_b));
+
+        res
     }
 }
 
 impl<'a> InvariantMonoidal<'a> for VecK {
     fn unit() -> Self::Of<()> {
-        Vec::new()
+        vec![()]
     }
 }
 
@@ -58,11 +75,25 @@ impl<'a> Functor<'a> for VecK {
 }
 
 impl<'a> Apply<'a> for VecK {
-    fn ap<A, B, F>(ff: Self::Of<F>, fa: Self::Of<A>) -> Self::Of<B>
+    fn ap<A, B, F>(mut ff: Self::Of<F>, fa: Self::Of<A>) -> Self::Of<B>
     where
-        F: FnOnce(A) -> B,
+        A: Clone,
+        F: FnMut(A) -> B + 'a,
     {
-        fa.into_iter().zip(ff).map(|(a, f)| f(a)).collect()
+        // The `pop()` and the last `res.extend(...)` are an easy way to save on clones.
+        let Some(last_f) = ff.pop() else {
+            return Vec::new();
+        };
+
+        let mut res = Vec::new();
+
+        for f in ff {
+            res.extend(fa.iter().cloned().map(f));
+        }
+
+        res.extend(fa.into_iter().map(last_f));
+
+        res
     }
 }
 
@@ -135,7 +166,7 @@ impl<'a> NonEmptyAlternative<'a> for VecK {}
 impl<'a> Traverse<'a> for VecK {
     fn traverse<A, B, F, G>(fa: Self::Of<A>, f: F) -> G::Of<Self::Of<B>>
     where
-        B: 'a,
+        B: Clone + 'a,
         F: Fn(A) -> G::Of<B>,
         G: Applicative<'a>,
     {

@@ -28,7 +28,7 @@ pub trait OptionApplyExt<T> {
         F: Fn(T) -> B;
 }
 
-impl<T> OptionApplyExt<T> for Option<T> {
+impl<T: Clone> OptionApplyExt<T> for Option<T> {
     fn ap<B, F>(self, ff: Option<F>) -> Option<B>
     where
         F: Fn(T) -> B,
