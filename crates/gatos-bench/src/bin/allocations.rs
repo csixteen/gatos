@@ -1,5 +1,5 @@
 //! The objective of this utility is to count allocator and callback calls when running in `release`
-//! mode. I already knew that `gatos` was bad, I just wanted to know how much it was. This utility
+//! mode. I already knew that `gatos` was bad, I just wanted to know how bad it was. This utility
 //! puts a face to the name:
 //!
 //! ```text
