@@ -1,0 +1,20 @@
+[package]
+name = "gatos-bench"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+gatos.workspace = true
+gatos-prim.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "compare"
+harness = false
+
+[[bench]]
+name = "compose"
+harness = false

@@ -1,2 +1,22 @@
 [alias]
 fmt-nightly = "fmt +nightly"
+
+[profile.bench]
+# Make stack traces and flamegraphs yield useful info.
+debug = true
+
+[profile.dev]
+rpath = true
+
+[profile.release]
+incremental = true
+opt-level = 2
+panic = "unwind"
+
+[profile.release-with-debug]
+# Performance-optimized build, but include debug symbols. Useful for performance analysis.
+inherits = "release"
+debug = true
+
+[profile.rust-analyzer]
+inherits = "dev"
